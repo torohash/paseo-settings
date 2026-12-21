@@ -55,7 +55,7 @@ git -C <worktree> diff <base>...HEAD
 Read every changed file. Run the scanner in the worktree (cd there first):
 
 ```bash
-(cd <worktree> && bash ~/.pi/agent/skills/astra-orchestrate/scripts/scan.sh)
+(cd <worktree> && bash ~/.agents/skills/astra-orchestrate/scripts/scan.sh)
 ```
 
 Run relevant tests/typecheck/lint in the worktree yourself when feasible. Apply the checklist below.
