@@ -14,7 +14,7 @@ scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 
 | id | 名前 | モデル | 役割 |
 |---|---|---|---|
-| `orchestrator` | DeepSeek Orchestrator | DeepSeek Flash 1214 | 実装せず、worktree 並列実行 → diff 審査 → マージ → 検証 → push |
+| `orchestrator` | DeepSeek Orchestrator | DeepSeek Flash 1214 Ultra-fast | 実装せず、worktree 並列実行 → diff 審査 → マージ → 検証 → push |
 | `astra-worker` | Astra 6.3 Worker | codex / gpt-6.3-astra（mode: full-access, thinking: high） | 別 worktree で実装・検証・コミット。コンフリクトも解決 |
 | `astra-reviewer` | Astra 6.3 Reviewer | codex / gpt-6.3-astra（thinking: high） | レビュー専用。1-10で重要度を採点し、7以上の所見だけを返す |
 
