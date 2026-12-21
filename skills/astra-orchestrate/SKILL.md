@@ -12,9 +12,7 @@ The task is finished only when the change is reviewed, merged into the current b
 
 ## 1. Plan
 
-Split the work into independently implementable tasks. By default run workers as attached child tabs in the CURRENT workspace (create_agent without workspaceId); do NOT create new Paseo projects or workspaces unless the user explicitly asks for isolated worktrees or parallel worktree execution. Wait for Paseo's settle notification instead of polling or `paseo wait`.
-
-If the user explicitly requests isolated worktrees, create them with `create_workspace` (`isolation: "worktree"`, `mode: "branch-off"`, `branchName: "astra/<short-slug>"`, `baseBranch` = the current ref, `path` = repo root), then place the worker there with `workspaceId`.
+Split the work into independently implementable tasks. Workers must not work in the current directory. Inspect the current workspace (`inspect_workspace`) to get its `projectId` and current branch. For each task, create a worktree workspace under the same project with `create_workspace` (`isolation: "worktree"`, `mode: "branch-off"`, `projectId`, `branchName: "astra/<short-slug>"`, `baseBranch` = the current branch ref). Do not create a new Paseo project. Wait for Paseo's settle notification instead of polling or `paseo wait`.
 
 ## 2. Dispatch workers
 
@@ -23,14 +21,14 @@ For each task, launch the `astra-worker` Paseo agent profile in its worktree wor
 1. `list_profiles` and read the `astra-worker` profile (`provider`, `model`, `systemPrompt`, and any `modeId` / `thinkingOptionId` / `options`).
 2. `create_agent`:
    - `provider`: combine profile `provider` and `model` as `provider/model` (e.g. `codex/gpt-6.3-astra`)
-   - `workspaceId`: omit for the current workspace (default); set it only when an isolated worktree workspace was explicitly requested
+   - `workspaceId`: the task's worktree workspace id
    - `title`: short task title
    - `initialPrompt`: self-contained task with goal, exact acceptance criteria, relevant files, constraints, verification commands, and: "Commit your verified changes to your branch."
    - `settings.systemPrompt`: profile `systemPrompt`
    - `settings.modeId` / `settings.thinkingOptionId` / `settings.features`: copy from profile if present
    - `labels`: `{"role": "astra-worker"}`
    - attached (`detached: false`, default) so you are notified when it settles
-3. Launch independent tasks as child tabs in the current workspace, then finish your turn and wait for settle notifications. Do not poll. Use separate worktrees only when the user explicitly requests them.
+3. Launch each task in its own worktree workspace as an attached child, then finish your turn and wait for settle notifications. Do not poll.
 
 ## 3. Review gate (per worker)
 
@@ -42,13 +40,7 @@ git -C <worktree> log --oneline <base>..HEAD
 git -C <worktree> diff <base>...HEAD
 ```
 
-Read every changed file. Run the scanner in the worktree (cd there first):
-
-```bash
-(cd <worktree> && bash ~/.agents/skills/astra-orchestrate/scripts/scan.sh)
-```
-
-Run relevant tests/typecheck/lint in the worktree yourself when feasible. Apply the checklist below.
+Read every changed file and inspect the full diff yourself. Run relevant tests/typecheck/lint in the worktree when feasible. Apply the checklist below.
 
 If ANY item fails: do NOT accept and do NOT fix it yourself. Send the worker concrete violations via `send_agent_prompt` to the same agent, as `file:line — rule broken — required correction`, plus the original task. Wait for it to settle again and re-review. Maximum 3 review rounds per task; if still failing after 3, stop and report the remaining violations and blocker to the user instead of accepting a compromise.
 
@@ -92,4 +84,3 @@ Repeat for each task. When all tasks are merged, verified, and pushed, report: b
 - [ ] Only task-relevant files changed.
 - [ ] No new dependency unless required and justified.
 
-The scanner is advisory: every hit must be justified against the task requirements.

@@ -8,7 +8,6 @@ Paseo のエージェントプロファイルと、pi 用のオーケストレ�
 paseo/profiles.json                         # Paseo daemon.agentProfiles（秘密情報なし）
 skills/astra-orchestrate/SKILL.md           # エージェントスキル（明示呼び出し専用）
 skills/astra-orchestrate/agents/openai.yaml # Codexで自動読み込みさせない設定
-skills/astra-orchestrate/scripts/scan.sh    # 差分の危険パターン補助スキャナ
 scripts/install.sh                          # 設定を ~/.paseo と ~/.agents/skills に反映
 scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 ```
