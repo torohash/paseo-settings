@@ -1,0 +1,7 @@
+# Never commit local Paseo state or secrets
+*.bak
+*.bak.*
+config.json
+auth.json
+*.log
+.DS_Store
