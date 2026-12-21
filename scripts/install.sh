@@ -17,7 +17,7 @@ fi
 # --- Paseo profiles -------------------------------------------------------
 mkdir -p "$home_dir/.paseo"
 if [[ -f "$paseo_config" ]]; then
-  backup="$paseo_config.bak.$(date +%Y%m%d-%H%M%S)"
+  backup="$paseo_config.bak"
   cp -p "$paseo_config" "$backup"
   chmod 600 "$backup"
   echo "Backed up: $backup"
