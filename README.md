@@ -19,9 +19,11 @@ scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 | id | 名前 | モデル | 役割 |
 |---|---|---|---|
 | `orchestrator` | DeepSeek Orchestrator | DeepSeek Flash 1214 | 実装せず、worktree 並列実行 → diff 審査 → マージ → 検証 → push |
-| `astra-worker` | Astra 6.3 Worker | gpt-6.3-astra | 別 worktree で実装・検証・コミット。コンフリクトも解決 |
+| `astra-worker` | Astra 6.3 Worker | codex / gpt-6.3-astra（mode: full-access, thinking: high） | 別 worktree で実装・検証・コミット。コンフリクトも解決 |
 
 `orchestrator` を選んだ時だけオーケストレーション用システムプロンプトが有効になります。通常のセッションには影響しません。
+
+`astra-worker` は Paseo の `codex` プロバイダ（Codex ハーネス）で GPT-6.3 Astra を動かします。2026-12 の 52 タスク Terminal-Bench 2.1 比較では Codex ハーネスが Pi ハーネスより pass rate が高かった（87.8% vs 76.9%）ため、既定は Codex にしています。
 
 ## インストール
 

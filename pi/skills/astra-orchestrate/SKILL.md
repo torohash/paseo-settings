@@ -32,7 +32,7 @@ For each task, launch the `astra-worker` Paseo agent profile in its worktree wor
 
 1. `list_profiles` and read the `astra-worker` profile (`provider`, `model`, `systemPrompt`, and any `modeId` / `thinkingOptionId` / `options`).
 2. `create_agent`:
-   - `provider`: combine profile `provider` and `model` as `provider/model` (e.g. `pi/openai-codex/gpt-6.3-astra`)
+   - `provider`: combine profile `provider` and `model` as `provider/model` (e.g. `codex/gpt-6.3-astra`)
    - `workspaceId`: the worktree workspace id from step 1
    - `title`: short task title
    - `initialPrompt`: self-contained task with goal, exact acceptance criteria, relevant files, constraints, verification commands, and: "Commit your verified changes to your branch."
