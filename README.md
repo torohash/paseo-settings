@@ -20,7 +20,7 @@ scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 
 `orchestrator` を選んだ時だけオーケストレーション用システムプロンプトが有効になります。通常のセッションには影響しません。
 
-既定では `astra-worker` は `create_agent` を `workspaceId` なしで呼び、現在のワークスペース内の子タブとして起動します。完了は Paseo の通知で待ち、新しいプロジェクトやワークスペースは明示的に worktree 分離を頼まれた時だけ作ります。
+`orchestrator` はタスク用の worktree で `astra-worker` を起動し、完了後に同じ worktree で `astra-reviewer` を起動します。どちらも attached subagent として Paseo の完了通知を待ちます。推論レベルは通常 `high` で、実装・レビューごとに `create_agent` の `settings.thinkingOptionId` を指定します。
 
 `astra-worker` は Paseo の `codex` プロバイダ（Codex ハーネス）で GPT-6.3 Astra を動かします。2026-12 の 52 タスク Terminal-Bench 2.1 比較では Codex ハーネスが Pi ハーネスより pass rate が高かった（87.8% vs 76.9%）ため、既定は Codex にしています。
 
