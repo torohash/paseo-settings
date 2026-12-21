@@ -6,10 +6,8 @@ Paseo のエージェントプロファイルと、pi 用のオーケストレ�
 
 ```
 paseo/profiles.json                         # Paseo daemon.agentProfiles（秘密情報なし）
-pi/agents/astra-worker.md                   # 実装ワーカー定義（pi 単体実行時のフォールバック）
 pi/skills/astra-orchestrate/SKILL.md        # コマンド専用オーケストレーションスキル
 pi/skills/astra-orchestrate/scripts/scan.sh # 差分の危険パターン補助スキャナ
-pi/extensions/subagent/                     # pi 同梱サブエージェント拡張（フォールバック用）
 scripts/install.sh                          # 設定を ~/.paseo と ~/.pi に反映
 scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 ```

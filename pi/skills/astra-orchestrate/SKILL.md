@@ -75,10 +75,6 @@ Only integrate a worker's branch after it passes the gate.
 
 Repeat for each task. When all tasks are merged, verified, and pushed, report: branches merged, commits, verification results, gate outcome, and push result.
 
-## 5. Fallback (standalone pi without Paseo tools)
-
-If Paseo tools are unavailable, use the pi `subagent` tool with `{ agent: "astra-worker", task: "..." }` for implementation and review it immediately. In that case the worker edits the current tree directly (no worktree), so run tasks sequentially; still verify and do not accept gate failures.
-
 ## Gate checklist — any single FAIL rejects
 
 **Correctness**
