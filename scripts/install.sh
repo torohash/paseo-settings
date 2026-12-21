@@ -44,21 +44,4 @@ if command -v paseo >/dev/null 2>&1; then
   paseo reload || true
 fi
 
-# --- Cross-agent skill (Agent Skills standard location) -------------------
-# Pi and Codex both read ~/.agents/skills. The skill is explicit-only in both:
-#   pi:    disable-model-invocation: true in SKILL.md
-#   codex: agents/openai.yaml policy.allow_implicit_invocation: false
-dst="$home_dir/.agents/skills/astra-orchestrate"
-mkdir -p "$(dirname "$dst")"
-rm -rf "$dst"
-ln -s "$repo_root/skills/astra-orchestrate" "$dst"
-echo "Linked: $dst -> $repo_root/skills/astra-orchestrate"
-
-# Remove the old pi-only symlink if present.
-legacy="$home_dir/.pi/agent/skills/astra-orchestrate"
-if [[ -L "$legacy" ]]; then
-  rm -f "$legacy"
-  echo "Removed legacy symlink: $legacy"
-fi
-
 echo "Done. Restart pi and/or reload Paseo if prompted."

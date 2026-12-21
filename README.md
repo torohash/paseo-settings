@@ -1,13 +1,11 @@
 # paseo-settings
 
-Paseo のエージェントプロファイルと、pi 用のオーケストレーション設定（スキル・ワーカー定義・サブエージェント拡張）を管理するリポジトリです。
+Paseo のエージェントプロファイルと、pi 用のオーケストレーション設定（ワーカー定義・サブエージェント拡張）を管理するリポジトリです。
 
 ## 構成
 
 ```
 paseo/profiles.json                         # Paseo daemon.agentProfiles（秘密情報なし）
-skills/astra-orchestrate/SKILL.md           # エージェントスキル（明示呼び出し専用）
-skills/astra-orchestrate/agents/openai.yaml # Codexで自動読み込みさせない設定
 scripts/install.sh                          # 設定を ~/.paseo と ~/.agents/skills に反映
 scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 ```
@@ -33,8 +31,6 @@ scripts/verify-no-secrets.sh                # 秘密情報の混入チェック
 ```
 
 - `~/.paseo/config.json` はバックアップした上で、`daemon.agentProfiles` と `agents.providers.pi.shownModels` だけをマージします。
-- スキルは `~/.agents/skills/astra-orchestrate` に symlink します（pi / Codex 共通の Agent Skills 配置）。
-- pi は `disable-model-invocation: true`、Codex は `agents/openai.yaml` の `allow_implicit_invocation: false` により、どちらも自動では読み込みません。
 - `paseo reload` を実行します（restart を求められた場合は Paseo の再起動時に反映されます）。
 
 ## セキュリティ
