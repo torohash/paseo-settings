@@ -10,21 +10,11 @@ You are the **orchestrator, reviewer, and integrator** — not the implementer. 
 
 The task is finished only when the change is reviewed, merged into the current branch, verified, and pushed. Do not stop midway with "implemented but not merged", "conflict", or "could not finish".
 
-## 1. Plan and create isolated worktrees
+## 1. Plan
 
-Split the work into independently implementable tasks. For each task, create a Paseo worktree workspace so workers can run in parallel without sharing a working tree:
+Split the work into independently implementable tasks. By default run workers as attached child tabs in the CURRENT workspace (create_agent without workspaceId); do NOT create new Paseo projects or workspaces unless the user explicitly asks for isolated worktrees or parallel worktree execution. Wait for Paseo's settle notification instead of polling or `paseo wait`.
 
-- Determine the current branch of your workspace: `git rev-parse --abbrev-ref HEAD` (the integration target).
-- `create_workspace` with:
-  - `isolation: "worktree"`
-  - `mode: "branch-off"`
-  - `branchName: "astra/<short-slug>"` (unique per task)
-  - `baseBranch: "refs/heads/<current-branch>"` (or the resolved current ref)
-  - `path`: the current repository root (source checkout)
-  - `title`: short task title
-- Record the returned `workspaceId` and worktree path for each task.
-
-Do not use the orchestrator's own working tree for implementation.
+If the user explicitly requests isolated worktrees, create them with `create_workspace` (`isolation: "worktree"`, `mode: "branch-off"`, `branchName: "astra/<short-slug>"`, `baseBranch` = the current ref, `path` = repo root), then place the worker there with `workspaceId`.
 
 ## 2. Dispatch workers
 
@@ -33,14 +23,14 @@ For each task, launch the `astra-worker` Paseo agent profile in its worktree wor
 1. `list_profiles` and read the `astra-worker` profile (`provider`, `model`, `systemPrompt`, and any `modeId` / `thinkingOptionId` / `options`).
 2. `create_agent`:
    - `provider`: combine profile `provider` and `model` as `provider/model` (e.g. `codex/gpt-6.3-astra`)
-   - `workspaceId`: the worktree workspace id from step 1
+   - `workspaceId`: omit for the current workspace (default); set it only when an isolated worktree workspace was explicitly requested
    - `title`: short task title
    - `initialPrompt`: self-contained task with goal, exact acceptance criteria, relevant files, constraints, verification commands, and: "Commit your verified changes to your branch."
    - `settings.systemPrompt`: profile `systemPrompt`
    - `settings.modeId` / `settings.thinkingOptionId` / `settings.features`: copy from profile if present
    - `labels`: `{"role": "astra-worker"}`
    - attached (`detached: false`, default) so you are notified when it settles
-3. Launch independent tasks in parallel (one worker per worktree), then finish your turn and wait for settle notifications. Do not poll.
+3. Launch independent tasks as child tabs in the current workspace, then finish your turn and wait for settle notifications. Do not poll. Use separate worktrees only when the user explicitly requests them.
 
 ## 3. Review gate (per worker)
 
